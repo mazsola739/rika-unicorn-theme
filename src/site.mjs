@@ -51,6 +51,7 @@ export function siteParts() {
     .map(([name, svgText]) => `.i-${name.replace('.svg', '')}{background-image:url("data:image/svg+xml,${encodeURIComponent(svgText.trim())}")}`)
     .join('\n');
   const heroArt = readFileSync(new URL('images/hero.webp', root)).toString('base64');
+  const markArt = readFileSync(new URL('images/mark.webp', root)).toString('base64');
   const fi = (id, cls = '') => `<span class="fi${cls} i-${id}" aria-hidden="true"></span>`;
 
   const sample = buildTheme(variants[0]);
@@ -70,9 +71,16 @@ export function siteParts() {
   const marketplaceUrl = `https://marketplace.visualstudio.com/items?itemName=${extId}`;
   const repoUrl = String(pkg.repository?.url ?? '').replace(/\.git$/, '');
   const releaseUrl = repoUrl ? `${repoUrl}/releases/latest` : '';
-  const backLink = author.url
-    ? `<nav class="topbar" aria-label="Portfolio"><a href="${author.url}">← ${author.name ? `${author.name}’s portfolio` : 'Portfolio'}</a></nav>`
-    : '';
+  // Top bar: the site's name on the left, Portfolio and Contact me on the right
+  const topBar = `<header class="topbar">
+    <div class="topbar-in">
+      <span class="brand"><img src="data:image/webp;base64,${markArt}" width="32" height="32" alt=""><span class="brand-name">Rika Unicorn</span></span>
+      <nav class="topnav" aria-label="Links">
+        ${author.url ? `<a class="pill" href="${author.url}">Portfolio</a>` : ''}
+        <button type="button" class="pill" id="contactOpenTop">Contact me</button>
+      </nav>
+    </div>
+  </header>`;
 
   const tabs = variants.map((v, i) =>
     `<button type="button" class="seg" id="tab-${v.id}" role="tab" aria-controls="stage" aria-selected="${i === 0}" data-theme-tab="${v.id}">
@@ -153,9 +161,16 @@ a { color: var(--pink-ink); text-underline-offset: 3px; }
 code { font-family: var(--f-mono); }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
-.topbar { padding-block: 18px 0; font-size: 14px; }
-.topbar a { color: var(--muted); text-decoration: none; }
-.topbar a:hover { color: var(--pink-ink); }
+/* Top bar: a white strip with the name on the left and two matching pill buttons on the right */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1120px; margin: 0 auto; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+             padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font: 800 18px/1 var(--f-display); color: var(--ink); }
+.brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.topnav { display: flex; gap: 8px; flex: none; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 999px;
+        border: 1px solid #F3C2D6; background: var(--tint); color: var(--pink-ink); font: 600 14px/1 var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.pill:hover { background: var(--pink); border-color: var(--pink); color: #FFFFFF; }
 
 /* Hero: the teal card */
 .hero { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 24px;
@@ -178,7 +193,7 @@ code { font-family: var(--f-mono); }
 .cta.secondary:hover { border-color: var(--pink); }
 
 /* Sections */
-section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; gap: 24px; }
+section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .head { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 40px; align-items: end; }
 .head p { color: var(--muted); max-width: 60ch; }
 
@@ -243,7 +258,7 @@ td .ratio { font: 12px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
 .steps p { color: var(--muted); font-size: 14px; }
 
 /* Install */
-.install { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 28px); }
+.install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 28px); }
 .install p { color: var(--muted); }
 .cmd { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .cmd pre { flex: 1 1 320px; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); overflow-x: auto; font: 14px/1.4 var(--f-mono); }
@@ -253,6 +268,30 @@ kbd { font: 12px/1 var(--f-mono); padding: 3px 6px; border-radius: 6px; border: 
 
 footer { margin-top: 56px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer a { color: var(--muted); }
+.linkbtn { appearance: none; border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkbtn:hover, footer a:hover { color: var(--pink-ink); }
+
+/* Contact me window */
+.contact { width: calc(100% - 32px); max-width: 480px; max-height: calc(100dvh - 32px); padding: 22px 24px 20px;
+           border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.contact::backdrop { background: rgba(36, 27, 71, .5); }
+.contact h2 { margin: 0 40px 4px 0; font-size: 22px; }
+.contact .lead { margin: 0 0 16px; color: var(--muted); }
+.contact label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+.contact input, .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+                                    background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--teal-2); outline-offset: 0; border-color: transparent; }
+/* The window never scrolls: on a short screen the message box gets smaller instead (everything else is about 400px). */
+.contact textarea { height: clamp(2.5em, 100dvh - 400px, 120px); resize: vertical; }
+.contact .botcheck { display: none; }
+.contact .send-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.contact .cta { flex: none; min-height: 42px; }
+.contact .cta:disabled { opacity: .7; cursor: default; }
+.contact .status { margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
+.contact .small { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+         background: var(--tint); color: var(--pink-ink); font: 20px/1 var(--f-body); cursor: pointer; }
+.close:hover { background: var(--pink); color: #FFFFFF; }
 
 /* Tablet */
 @media (max-width: 860px) {
@@ -266,7 +305,15 @@ footer a { color: var(--muted); }
 
 /* Phone */
 @media (max-width: 640px) {
-  .actions .cta { flex: 1 1 100%; }
+  body { font-size: 15px; }
+  .topbar-in { min-height: 54px; }
+  .hero { margin-top: 16px; border-radius: 24px; padding-inline: 22px; }
+  .hero-text { gap: 14px; }
+  .hero .sub { font-size: 16px; }
+  .meta { gap: 6px; font-size: 13px; }
+  .meta li { height: 26px; padding: 0 10px; line-height: 26px; }
+  .actions { gap: 8px; margin-top: 2px; }
+  .actions .cta { flex: 1 1 0; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; }
   .segs { width: 100%; }
   .seg { flex: 1 1 calc(50% - 4px); justify-content: center; }
   .stage { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
@@ -281,11 +328,15 @@ footer a { color: var(--muted); }
   .igrid.folders { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .igrid span:not(.fi):not(.pair) { overflow-wrap: anywhere; }
 }
+/* Narrow phones: only the unicorn mark on the left of the top bar */
+@media (max-width: 400px) {
+  .brand-name { display: none; }
+}
 ${sprite}
 </style>`;
 
-  const bodyHtml = `<div class="wrap">
-  ${backLink}
+  const bodyHtml = `${topBar}
+<div class="wrap">
   <header class="hero">
     <div class="hero-text">
       <h1>Rika Unicorn</h1>
@@ -362,9 +413,29 @@ ${sprite}
   <footer>
     <span>Rika Unicorn Theme · v${pkg.version}</span>
     ${author.url ? `<span>Made by <a href="${author.url}">${author.name ?? author.url}</a></span>` : ''}
-    <span><a href="${marketplaceUrl}">Marketplace</a>${repoUrl ? ` · <a href="${repoUrl}">GitHub</a>` : ''}</span>
+    <span><a href="${marketplaceUrl}">Marketplace</a>${repoUrl ? ` · <a href="${repoUrl}">GitHub</a>` : ''} · <button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></span>
   </footer>
 </div>
+
+<!-- Contact me window -->
+<dialog id="contact" class="contact" aria-labelledby="contactTitle">
+  <button type="button" class="close" id="contactClose" aria-label="Close">&times;</button>
+  <h2 id="contactTitle">Drop me a line</h2>
+  <p class="lead">A question, an idea or just a hello &ndash; my inbox isn't picky.</p>
+  <form id="contactForm">
+    <label>Name <input name="name" autofocus required maxlength="100" autocomplete="name"></label>
+    <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+    <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+    <!-- people never see this box, spam bots tick it -->
+    <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <!-- one row: the status on the left, the button on the right -->
+    <div class="send-row">
+      <p class="status" id="contactStatus" role="status"></p>
+      <button type="submit" class="cta primary" id="contactSend">Send message</button>
+    </div>
+    <p class="small">Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</p>
+  </form>
+</dialog>
 <script>
 (() => {
   const stage = document.getElementById('stage');
@@ -401,6 +472,43 @@ ${sprite}
     const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     const select = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(text).then(done, select); } catch { select(); }
+  });
+
+  // Contact me: Web3Forms (https://web3forms.com) e-mails the message to me.
+  // The key is public: it can only send messages to my own inbox.
+  const CONTACT_KEY = '8674bf2a-c248-426a-aed4-379fa983cb34';
+  const contact = document.getElementById('contact');
+  const contactForm = document.getElementById('contactForm');
+  const contactSend = document.getElementById('contactSend');
+  const contactStatus = document.getElementById('contactStatus');
+  ['contactOpenTop', 'contactOpenFoot'].forEach((id) => document.getElementById(id).addEventListener('click', () => contact.showModal()));
+  document.getElementById('contactClose').addEventListener('click', () => contact.close());
+  // a click on the dark page around the window closes it too
+  contact.addEventListener('click', (e) => { if (e.target === contact) contact.close(); });
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = Object.fromEntries(new FormData(contactForm));
+    msg.access_key = CONTACT_KEY;
+    msg.subject = 'Rika Unicorn Theme: a message from ' + msg.name;
+    msg.from_name = 'Rika Unicorn Theme contact form';
+    contactSend.disabled = true;
+    contactSend.textContent = 'Sending…';
+    contactStatus.textContent = '';
+    const failed = () => { contactStatus.textContent = "Sorry, the message couldn't be sent. Please try again a bit later."; };
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(msg),
+    })
+      .then((r) => r.json())
+      .then((res) => {
+        if (res.success) {
+          contactForm.reset();
+          contactStatus.textContent = "Thank you! Your message is on its way, I'll write back soon.";
+        } else failed();
+      })
+      .catch(failed)
+      .finally(() => { contactSend.disabled = false; contactSend.textContent = 'Send message'; });
   });
 })();
 </script>`;

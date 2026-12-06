@@ -43,9 +43,16 @@ a { color: var(--pink-ink); text-underline-offset: 3px; }
 code { font-family: var(--f-mono); }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
-.topbar { padding-block: 18px 0; font-size: 14px; }
-.topbar a { display: inline-flex; padding: 6px 16px; border: 1px solid rgba(22, 48, 74, .12); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
-.topbar a:hover { border-color: var(--pink); }
+/* Top bar: a white strip with the name on the left and two matching pill buttons on the right */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1120px; margin: 0 auto; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+             padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font: 800 18px/1 var(--f-display); color: var(--ink); }
+.brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.topnav { display: flex; gap: 8px; flex: none; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 999px;
+        border: 1px solid #F3C2D6; background: var(--tint); color: var(--pink-ink); font: 600 14px/1 var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.pill:hover { background: var(--pink); border-color: var(--pink); color: #FFFFFF; }
 
 /* Hero: the teal card */
 .hero { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 24px;
@@ -68,7 +75,7 @@ code { font-family: var(--f-mono); }
 .cta.secondary:hover { border-color: var(--pink); }
 
 /* Sections */
-section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; gap: 24px; }
+section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .head { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px 40px; align-items: end; }
 .head p { color: var(--muted); max-width: 60ch; }
 
@@ -175,7 +182,7 @@ td .ratio { font: 12px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
 .steps p { color: var(--muted); font-size: 14px; }
 
 /* Install */
-.install { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 28px); }
+.install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 28px); }
 .install p { color: var(--muted); }
 .cmd { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
 .cmd pre { flex: 1 1 320px; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); overflow-x: auto; font: 14px/1.4 var(--f-mono); }
@@ -185,6 +192,30 @@ kbd { font: 12px/1 var(--f-mono); padding: 3px 6px; border-radius: 6px; border: 
 
 footer { margin-top: 56px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer a { color: var(--muted); }
+.linkbtn { appearance: none; border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkbtn:hover, footer a:hover { color: var(--pink-ink); }
+
+/* Contact me window */
+.contact { width: calc(100% - 32px); max-width: 480px; max-height: calc(100dvh - 32px); padding: 22px 24px 20px;
+           border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.contact::backdrop { background: rgba(36, 27, 71, .5); }
+.contact h2 { margin: 0 40px 4px 0; font-size: 22px; }
+.contact .lead { margin: 0 0 16px; color: var(--muted); }
+.contact label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+.contact input, .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+                                    background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--teal-2); outline-offset: 0; border-color: transparent; }
+/* The window never scrolls: on a short screen the message box gets smaller instead (everything else is about 400px). */
+.contact textarea { height: clamp(2.5em, 100dvh - 400px, 120px); resize: vertical; }
+.contact .botcheck { display: none; }
+.contact .send-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.contact .cta { flex: none; min-height: 42px; }
+.contact .cta:disabled { opacity: .7; cursor: default; }
+.contact .status { margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
+.contact .small { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+         background: var(--tint); color: var(--pink-ink); font: 20px/1 var(--f-body); cursor: pointer; }
+.close:hover { background: var(--pink); color: #FFFFFF; }
 
 /* Tablet */
 @media (max-width: 860px) {
@@ -198,7 +229,15 @@ footer a { color: var(--muted); }
 
 /* Phone */
 @media (max-width: 640px) {
-  .actions .cta { flex: 1 1 100%; }
+  body { font-size: 15px; }
+  .topbar-in { min-height: 54px; }
+  .hero { margin-top: 16px; border-radius: 24px; padding-inline: 22px; }
+  .hero-text { gap: 14px; }
+  .hero .sub { font-size: 16px; }
+  .meta { gap: 6px; font-size: 13px; }
+  .meta li { height: 26px; padding: 0 10px; line-height: 26px; }
+  .actions { gap: 8px; margin-top: 2px; }
+  .actions .cta { flex: 1 1 0; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; }
   .segs { width: 100%; }
   .seg { flex: 1 1 calc(50% - 4px); justify-content: center; }
   .stage { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
@@ -212,6 +251,10 @@ footer a { color: var(--muted); }
   .igrid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 12px 4px; font-size: 10.5px; }
   .igrid.folders { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .igrid span:not(.fi):not(.pair) { overflow-wrap: anywhere; }
+}
+/* Narrow phones: only the unicorn mark on the left of the top bar */
+@media (max-width: 400px) {
+  .brand-name { display: none; }
 }
 .i-file-file{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M8%202.5h11l7.5%207.5v17a2.5%202.5%200%200%201-2.5%202.5H8A2.5%202.5%200%200%201%205.5%2027V5A2.5%202.5%200%200%201%208%202.5z%22%20fill%3D%22%23FFF7FB%22%20stroke%3D%22%23E7A6C7%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M19%202.5V8a2%202%200%200%200%202%202h5.5z%22%20fill%3D%22%23F7C6DA%22%20stroke%3D%22%23E7A6C7%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M15.5%2013.5C16.04%2017.58%2017.42%2018.96%2021.5%2019.5C17.42%2020.04%2016.04%2021.42%2015.5%2025.5C14.96%2021.42%2013.58%2020.04%209.5%2019.5C13.58%2018.96%2014.96%2017.58%2015.5%2013.5Z%22%20fill%3D%22%23F0296C%22%2F%3E%3C%2Fsvg%3E")}
 .i-file-javascript{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22%23FCC012%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%229.3%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%2222.94%22%20cy%3D%2214.34%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%2220.29%22%20cy%3D%2222.51%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%2211.71%22%20cy%3D%2222.51%22%20r%3D%226.3%22%2F%3E%3Ccircle%20cx%3D%229.06%22%20cy%3D%2214.34%22%20r%3D%226.3%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216.6%22%20r%3D%224.3%22%20fill%3D%22%23EE2440%22%2F%3E%3Ccircle%20cx%3D%2214.7%22%20cy%3D%2215.2%22%20r%3D%221.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E")}
@@ -288,8 +331,16 @@ footer a { color: var(--muted); }
 <style>[hidden]{display:none!important} img{max-width:100%}</style>
 </head>
 <body>
+<header class="topbar">
+    <div class="topbar-in">
+      <span class="brand"><img src="data:image/webp;base64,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" width="32" height="32" alt=""><span class="brand-name">Rika Unicorn</span></span>
+      <nav class="topnav" aria-label="Links">
+        <a target="_blank" rel="noopener" class="pill" href="https://mazsola739.github.io/mazsola739/">Portfolio</a>
+        <button type="button" class="pill" id="contactOpenTop">Contact me</button>
+      </nav>
+    </div>
+  </header>
 <div class="wrap">
-  <nav class="topbar" aria-label="Portfolio"><a target="_blank" rel="noopener" href="https://mazsola739.github.io/mazsola739/">Portfolio</a></nav>
   <header class="hero">
     <div class="hero-text">
       <h1>Rika Unicorn</h1>
@@ -526,9 +577,29 @@ footer a { color: var(--muted); }
   <footer>
     <span>Rika Unicorn Theme · v0.2.0</span>
     <span>Made by <a target="_blank" rel="noopener" href="https://mazsola739.github.io/mazsola739/">mazsola739</a></span>
-    <span><a target="_blank" rel="noopener" href="https://marketplace.visualstudio.com/items?itemName=mazsola739.rika-unicorn-theme">Marketplace</a> · <a target="_blank" rel="noopener" href="https://github.com/mazsola739/rika-unicorn-theme">GitHub</a></span>
+    <span><a target="_blank" rel="noopener" href="https://marketplace.visualstudio.com/items?itemName=mazsola739.rika-unicorn-theme">Marketplace</a> · <a target="_blank" rel="noopener" href="https://github.com/mazsola739/rika-unicorn-theme">GitHub</a> · <button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></span>
   </footer>
 </div>
+
+<!-- Contact me window -->
+<dialog id="contact" class="contact" aria-labelledby="contactTitle">
+  <button type="button" class="close" id="contactClose" aria-label="Close">&times;</button>
+  <h2 id="contactTitle">Drop me a line</h2>
+  <p class="lead">A question, an idea or just a hello &ndash; my inbox isn't picky.</p>
+  <form id="contactForm">
+    <label>Name <input name="name" autofocus required maxlength="100" autocomplete="name"></label>
+    <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+    <label>Message <textarea name="message" required maxlength="5000"></textarea></label>
+    <!-- people never see this box, spam bots tick it -->
+    <input class="botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <!-- one row: the status on the left, the button on the right -->
+    <div class="send-row">
+      <p class="status" id="contactStatus" role="status"></p>
+      <button type="submit" class="cta primary" id="contactSend">Send message</button>
+    </div>
+    <p class="small">Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</p>
+  </form>
+</dialog>
 <script>
 (() => {
   const stage = document.getElementById('stage');
@@ -565,6 +636,43 @@ footer a { color: var(--muted); }
     const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1600); };
     const select = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(text).then(done, select); } catch { select(); }
+  });
+
+  // Contact me: Web3Forms (https://web3forms.com) e-mails the message to me.
+  // The key is public: it can only send messages to my own inbox.
+  const CONTACT_KEY = '8674bf2a-c248-426a-aed4-379fa983cb34';
+  const contact = document.getElementById('contact');
+  const contactForm = document.getElementById('contactForm');
+  const contactSend = document.getElementById('contactSend');
+  const contactStatus = document.getElementById('contactStatus');
+  ['contactOpenTop', 'contactOpenFoot'].forEach((id) => document.getElementById(id).addEventListener('click', () => contact.showModal()));
+  document.getElementById('contactClose').addEventListener('click', () => contact.close());
+  // a click on the dark page around the window closes it too
+  contact.addEventListener('click', (e) => { if (e.target === contact) contact.close(); });
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = Object.fromEntries(new FormData(contactForm));
+    msg.access_key = CONTACT_KEY;
+    msg.subject = 'Rika Unicorn Theme: a message from ' + msg.name;
+    msg.from_name = 'Rika Unicorn Theme contact form';
+    contactSend.disabled = true;
+    contactSend.textContent = 'Sending…';
+    contactStatus.textContent = '';
+    const failed = () => { contactStatus.textContent = "Sorry, the message couldn't be sent. Please try again a bit later."; };
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(msg),
+    })
+      .then((r) => r.json())
+      .then((res) => {
+        if (res.success) {
+          contactForm.reset();
+          contactStatus.textContent = "Thank you! Your message is on its way, I'll write back soon.";
+        } else failed();
+      })
+      .catch(failed)
+      .finally(() => { contactSend.disabled = false; contactSend.textContent = 'Send message'; });
   });
 })();
 </script>
