@@ -124,9 +124,7 @@ export function siteParts() {
   const headHtml = `<title>Rika Unicorn Theme</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="${pkg.description}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one light, pastel page in the mood of the artwork. A teal card hero (like the
    "You are sweet." card) with the unicorn, then sections with a two-column head
