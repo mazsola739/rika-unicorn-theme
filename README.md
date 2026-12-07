@@ -50,12 +50,48 @@ Then:
 
 ## Development
 
-Colors live in `src/themes.mjs`, icons in `src/icons.mjs`.
+No dependencies to install: the build is plain Node.js (ES modules). Colors live in
+`src/themes.mjs`, icons in `src/icons.mjs`.
 
 ```bash
-npm run build      # themes, icons, preview/ and site/, plus a contrast check
-npm run package    # build + .vsix
+npm run build
 ```
+
+```bash
+npm run package
+```
+
+- `npm run build` writes the themes, the icons, `preview/` and `site/`, then prints a contrast
+  check (WCAG ratio of every code color against its background).
+- `npm run package` builds, then zips everything into `rika-unicorn-theme-<version>.vsix` with a
+  small dependency-free packager.
+- `npm run publish:marketplace` publishes to the VS Code Marketplace with the official `vsce` tool.
+
+To try a change right away, open the folder in VS Code and press `F5`
+(*Try the theme (Extension Development Host)*).
+
+## Showcase page
+
+The page at <https://mazsola739.github.io/rika-unicorn-theme/> is `site/index.html`, written by
+`npm run build` from `src/site.mjs`: the theme previews, palette, contrast table, icons and install
+steps, all generated from the same code as the extension. Every push to `main` that changes
+`site/` deploys it to GitHub Pages (`.github/workflows/pages.yml`).
+
+## Structure
+
+| Path | What it is |
+|---|---|
+| `src/themes.mjs` | The palette sampled from the artwork, and the four color themes built from it |
+| `src/icons.mjs` | The SVG motifs (flower, daisy, tulip, butterfly, star, sparkle, heart, leaf, unicorn) and the icon theme |
+| `src/preview.mjs` | A VS Code-like window for each theme, used by `preview/` and the showcase page |
+| `src/site.mjs` | The showcase page, with its footer and Contact me window |
+| `scripts/build.mjs` | `npm run build`: writes everything below and runs the contrast check |
+| `scripts/pack.mjs` | `npm run package`: the `.vsix` packager |
+| `scripts/make-icon.py` | Makes the extension icon `images/icon.png` from `art/unicorn.png` (needs Pillow) |
+| `themes/`, `icons/` | Generated: the color themes and the icon theme VS Code loads |
+| `preview/index.html` | Generated: a local preview of all themes and icons |
+| `site/` | Generated `index.html` plus its self-hosted fonts: the showcase page |
+| `images/` | The extension icon, the README screenshots and the showcase page pictures |
 
 ## License
 
