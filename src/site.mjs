@@ -289,7 +289,11 @@ td .ratio { font: 12px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
 .install ol b { color: var(--ink); font-weight: 600; }
 kbd { font: 12px/1 var(--f-mono); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 
-footer { margin-top: 56px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+/* Footer: like the footers of my other project pages, three centered lines:
+   years and stack, a light line about the unicorn, then the links */
+footer { margin-top: 56px; padding-block: 24px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.6;
+         display: grid; gap: 4px; justify-items: center; text-align: center; }
+footer p, footer div { text-wrap: balance; }
 footer a { color: var(--muted); }
 .linkbtn { appearance: none; border: 0; padding: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .linkbtn:hover, footer a:hover { color: var(--pink-ink); }
@@ -346,6 +350,7 @@ footer a { color: var(--muted); }
   .igrid { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 12px 4px; font-size: 10.5px; }
   .igrid.folders { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
   .igrid span:not(.fi):not(.pair) { overflow-wrap: anywhere; }
+  footer { margin-top: 44px; padding-block: 20px 32px; font-size: 12.5px; }
 }
 /* Narrow phones: only the unicorn mark on the left of the top bar */
 @media (max-width: 400px) {
@@ -430,9 +435,10 @@ ${sprite}
   </section>
 
   <footer>
-    <span>Rika Unicorn Theme · v${pkg.version}</span>
-    ${author.url ? `<span>Made by <a href="${author.url}">${author.name ?? author.url}</a></span>` : ''}
-    <span><a href="${marketplaceUrl}">Marketplace</a>${repoUrl ? ` · <a href="${repoUrl}">GitHub</a>` : ''} · <button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></span>
+    <p>2026 · VS Code theme, Node.js, JSON, SVG, Python</p>
+    <p>A unicorn moved into the editor. The bugs are still there, but now they wear flowers.</p>
+    <!-- A div, not a p, like on my other pages -->
+    <div>${author.url ? `<a href="${author.url}">Portfolio</a> · ` : ''}${repoUrl ? `<a href="${repoUrl}">GitHub</a> · ` : ''}<button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></div>
   </footer>
 </div>
 
