@@ -26,6 +26,23 @@
   --card-ink: #16304A;
   --shadow: 0 24px 50px -28px rgba(110, 40, 90, .35);
   --r: 16px;
+  /* Controls: one system for every button, tab and chip on the page.
+     Buttons, tabs and fields share one slightly rounded corner; chips (labels you
+     can't click) are the only fully round shape. Two heights, one border, one shadow. */
+  --ctl-r: 6px;
+  --ctl-h: 44px;
+  --ctl-h-sm: 36px;
+  --ctl-px: 20px;
+  --ctl-px-sm: 14px;
+  --ctl-font: 600 15px/1 var(--f-body);
+  --ctl-font-sm: 600 14px/1 var(--f-body);
+  --ctl-line: #F3C2D6;
+  --ctl-shadow: 0 8px 18px -12px rgba(178, 22, 90, .7);
+  --chip-r: 999px;
+  --chip-h: 28px;
+  --chip-px: 10px;
+  --chip-font: 500 13px/var(--chip-h) var(--f-body);
+  --focus: 2px solid var(--pink);
   --f-display: 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --f-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
   --f-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
@@ -39,18 +56,35 @@ h3 { font-size: 16px; }
 p { margin: 0; }
 a { color: var(--pink-ink); text-underline-offset: 3px; }
 code { font-family: var(--f-mono); }
-:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; }
 
-/* Top bar: a white strip with the name on the left and two matching pill buttons on the right */
+/* Top bar: a white strip with the name on the left and two small secondary buttons on the right */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar-in { max-width: 1120px; margin: 0 auto; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
              padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font: 800 18px/1 var(--f-display); color: var(--ink); }
 .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
 .topnav { display: flex; gap: 8px; flex: none; }
-.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 16px; border-radius: 999px;
-        border: 1px solid #F3C2D6; background: var(--tint); color: var(--pink-ink); font: 600 14px/1 var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
-.pill:hover { background: var(--pink); border-color: var(--pink); color: #FFFFFF; }
+
+/* Buttons: one family. Size: default (44px) or .sm (36px). Variant: .primary (solid pink),
+   .secondary (white with a pink line) or .ghost (no fill until hovered or selected). */
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ctl-h); padding: 0 var(--ctl-px);
+       border: 1px solid transparent; border-radius: var(--ctl-r); background: transparent; font: var(--ctl-font); text-decoration: none;
+       white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.cta.sm { min-height: var(--ctl-h-sm); padding: 0 var(--ctl-px-sm); font: var(--ctl-font-sm); }
+.cta.icon { width: var(--ctl-h-sm); padding: 0; }
+.cta.primary { background: var(--pink); border-color: var(--pink); color: #FFFFFF; box-shadow: var(--ctl-shadow); }
+.cta.primary:hover { background: #BC1A5E; border-color: #BC1A5E; }
+.cta.secondary { background: var(--surface); border-color: var(--ctl-line); color: var(--pink-ink); }
+.cta.secondary:hover { background: var(--tint); border-color: var(--pink); }
+.cta.ghost { color: var(--muted); }
+.cta.ghost:hover { background: var(--paper); color: var(--ink); }
+.cta.ghost[aria-selected="true"] { background: var(--tint); color: var(--ink); }
+.cta:disabled { opacity: .7; cursor: default; }
+
+/* Chips: small labels you can't click, the one fully round shape */
+.chip { display: inline-block; height: var(--chip-h); padding: 0 var(--chip-px); border-radius: var(--chip-r);
+        background: rgba(255, 255, 255, .55); font: var(--chip-font); white-space: nowrap; }
 
 /* Hero: the teal card */
 .hero { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 24px;
@@ -59,18 +93,11 @@ code { font-family: var(--f-mono); }
 .hero-text { display: grid; gap: 18px; align-content: center; padding-bottom: clamp(28px, 5vw, 56px); }
 .hero h1 { font-size: clamp(38px, 5.4vw, 58px); }
 .hero .sub { font-size: clamp(17px, 1.8vw, 20px); max-width: 30ch; }
-.meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 14px; font-weight: 500; }
-.meta li { background: rgba(255, 255, 255, .55); border-radius: 999px; padding: 4px 12px; }
+.meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .meta b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .hero-art { align-self: end; justify-self: center; display: block; width: 100%; max-width: 360px; height: auto; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 14px;
-       font: 600 15px/1 var(--f-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-.cta.primary { background: var(--pink); color: #FFFFFF; box-shadow: 0 10px 22px -12px rgba(178, 22, 90, .8); }
-.cta.primary:hover { background: #BC1A5E; }
-.cta.secondary { background: var(--surface); color: var(--ink); border-color: rgba(22, 48, 74, .12); }
-.cta.secondary:hover { border-color: var(--pink); }
 
 /* Sections */
 section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -79,11 +106,9 @@ section.block { padding-block: clamp(48px, 7vw, 72px) 0; display: grid; grid-tem
 
 /* Theme preview */
 .picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.segs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
-.seg { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px 0 10px; border: 0; border-radius: 10px;
-       background: transparent; color: var(--muted); font: 600 14px/1 var(--f-body); cursor: pointer; }
-.seg:hover { color: var(--ink); }
-.seg[aria-selected="true"] { background: var(--tint); color: var(--ink); }
+/* The theme tabs are small ghost buttons in a box; the box's corner follows the buttons' corner */
+.segs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--ctl-r) + 4px); }
+.cta.seg { padding-inline: 10px var(--ctl-px-sm); }
 .dots { display: inline-flex; }
 .dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
 .dots i + i { margin-left: -3px; }
@@ -183,7 +208,7 @@ td .ratio { font: 12px/1 var(--f-mono); font-variant-numeric: tabular-nums; }
 .install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(20px, 3vw, 28px); }
 .install p { color: var(--muted); }
 .cmd { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
-.cmd pre { flex: 1 1 320px; min-width: 0; margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); overflow-x: auto; font: 14px/1.4 var(--f-mono); }
+.cmd pre { flex: 1 1 320px; min-width: 0; margin: 0; padding: 14px 16px; border-radius: var(--ctl-r); background: var(--paper); border: 1px solid var(--line); overflow-x: auto; font: 14px/1.4 var(--f-mono); }
 .install ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--muted); }
 .install ol b { color: var(--ink); font-weight: 600; }
 kbd { font: 12px/1 var(--f-mono); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
@@ -197,23 +222,20 @@ footer a { color: var(--muted); }
 .contact { width: calc(100% - 32px); max-width: 480px; max-height: calc(100dvh - 32px); padding: 22px 24px 20px;
            border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .contact::backdrop { background: rgba(36, 27, 71, .5); }
-.contact h2 { margin: 0 40px 4px 0; font-size: 22px; }
+.contact h2 { margin: 0 44px 4px 0; font-size: 22px; }
 .contact .lead { margin: 0 0 16px; color: var(--muted); }
 .contact label { display: block; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
-.contact input, .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+.contact input, .contact textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--ctl-r);
                                     background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; }
 .contact input:focus, .contact textarea:focus { outline: 2px solid var(--teal-2); outline-offset: 0; border-color: transparent; }
 /* The window never scrolls: on a short screen the message box gets smaller instead (everything else is about 400px). */
 .contact textarea { height: clamp(2.5em, 100dvh - 400px, 120px); resize: vertical; }
 .contact .botcheck { display: none; }
 .contact .send-row { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.contact .cta { flex: none; min-height: 42px; }
-.contact .cta:disabled { opacity: .7; cursor: default; }
+.contact .send-row .cta { flex: none; }
 .contact .status { margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
 .contact .small { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
-.close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
-         background: var(--tint); color: var(--pink-ink); font: 20px/1 var(--f-body); cursor: pointer; }
-.close:hover { background: var(--pink); color: #FFFFFF; }
+.cta.close { position: absolute; top: 12px; right: 12px; font: 400 22px/1 var(--f-body); }
 
 /* Tablet */
 @media (max-width: 860px) {
@@ -232,10 +254,9 @@ footer a { color: var(--muted); }
   .hero { margin-top: 16px; border-radius: 24px; padding-inline: 22px; }
   .hero-text { gap: 14px; }
   .hero .sub { font-size: 16px; }
-  .meta { gap: 6px; font-size: 13px; }
-  .meta li { height: 26px; padding: 0 10px; line-height: 26px; }
+  .meta { gap: 6px; }
   .actions { gap: 8px; margin-top: 2px; }
-  .actions .cta { flex: 1 1 0; min-height: 42px; padding: 0 14px; border-radius: 12px; font-size: 14px; white-space: nowrap; }
+  .actions .cta { flex: 1 1 0; padding: 0 var(--ctl-px-sm); font: var(--ctl-font-sm); }
   .segs { width: 100%; }
   .seg { flex: 1 1 calc(50% - 4px); justify-content: center; }
   .stage { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
@@ -333,8 +354,8 @@ footer a { color: var(--muted); }
     <div class="topbar-in">
       <span class="brand"><img src="data:image/webp;base64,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" width="32" height="32" alt=""><span class="brand-name">Rika Unicorn</span></span>
       <nav class="topnav" aria-label="Links">
-        <a target="_blank" rel="noopener" class="pill" href="https://mazsola739.github.io/mazsola739/">Portfolio</a>
-        <button type="button" class="pill" id="contactOpenTop">Contact me</button>
+        <a target="_blank" rel="noopener" class="cta secondary sm" href="https://mazsola739.github.io/mazsola739/">Portfolio</a>
+        <button type="button" class="cta secondary sm" id="contactOpenTop">Contact me</button>
       </nav>
     </div>
   </header>
@@ -344,10 +365,10 @@ footer a { color: var(--muted); }
       <h1>Rika Unicorn</h1>
       <p class="sub">A soft, pastel color theme and file icon set for Visual Studio Code.</p>
       <ul class="meta">
-        <li><b>4</b> color themes</li>
-        <li><b>71</b> icons</li>
-        <li><b>44</b> languages</li>
-        <li>Free</li>
+        <li class="chip"><b>4</b> color themes</li>
+        <li class="chip"><b>71</b> icons</li>
+        <li class="chip"><b>44</b> languages</li>
+        <li class="chip">Free</li>
       </ul>
       <div class="actions">
         <a target="_blank" rel="noopener" class="cta primary" href="https://marketplace.visualstudio.com/items?itemName=mazsola739.rika-unicorn-theme">Install</a>
@@ -360,13 +381,13 @@ footer a { color: var(--muted); }
   <section class="block" aria-labelledby="themes-h">
     <div class="head"><h2 id="themes-h">Four themes</h2><p>Two light and two dark, all from the same palette. Pick one to preview it.</p></div>
     <div class="picker">
-      <div class="segs" role="tablist" aria-label="Color themes"><button type="button" class="seg" id="tab-rika-unicorn-dark" role="tab" aria-controls="stage" aria-selected="true" data-theme-tab="rika-unicorn-dark">
+      <div class="segs" role="tablist" aria-label="Color themes"><button type="button" class="cta ghost sm seg" id="tab-rika-unicorn-dark" role="tab" aria-controls="stage" aria-selected="true" data-theme-tab="rika-unicorn-dark">
       <span class="dots" aria-hidden="true"><i style="background:#1F1838"></i><i style="background:#FF6FAE"></i><i style="background:#6FC8FF"></i></span>Unicorn Dark
-    </button><button type="button" class="seg" id="tab-rika-unicorn-light" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-unicorn-light">
+    </button><button type="button" class="cta ghost sm seg" id="tab-rika-unicorn-light" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-unicorn-light">
       <span class="dots" aria-hidden="true"><i style="background:#FCEEF5"></i><i style="background:#D1176A"></i><i style="background:#1F6FC2"></i></span>Unicorn Light
-    </button><button type="button" class="seg" id="tab-rika-butterfly-sky" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-butterfly-sky">
+    </button><button type="button" class="cta ghost sm seg" id="tab-rika-butterfly-sky" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-butterfly-sky">
       <span class="dots" aria-hidden="true"><i style="background:#EEF7FD"></i><i style="background:#C8155F"></i><i style="background:#1A64B0"></i></span>Butterfly Sky
-    </button><button type="button" class="seg" id="tab-rika-sweet-teal" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-sweet-teal">
+    </button><button type="button" class="cta ghost sm seg" id="tab-rika-sweet-teal" role="tab" aria-controls="stage" aria-selected="false" data-theme-tab="rika-sweet-teal">
       <span class="dots" aria-hidden="true"><i style="background:#13383F"></i><i style="background:#FF7AA8"></i><i style="background:#8FD8FF"></i></span>Sweet Teal
     </button></div>
       <p class="desc" data-desc="rika-unicorn-dark">Midnight blue from the mane, with pink keywords and golden strings.</p><p class="desc" data-desc="rika-unicorn-light" hidden>Soft pink, like the unicorn’s blush. Darker code colors keep it readable.</p><p class="desc" data-desc="rika-butterfly-sky" hidden>Light blue from the butterfly’s wings, with pink and purple accents.</p><p class="desc" data-desc="rika-sweet-teal" hidden>The teal of the “You are sweet.” card, with the pink of its lettering.</p>
@@ -581,7 +602,7 @@ footer a { color: var(--muted); }
 
 <!-- Contact me window -->
 <dialog id="contact" class="contact" aria-labelledby="contactTitle">
-  <button type="button" class="close" id="contactClose" aria-label="Close">&times;</button>
+  <button type="button" class="cta ghost sm icon close" id="contactClose" aria-label="Close">&times;</button>
   <h2 id="contactTitle">Drop me a line</h2>
   <p class="lead">A question, an idea or just a hello &ndash; my inbox isn't picky.</p>
   <form id="contactForm">
