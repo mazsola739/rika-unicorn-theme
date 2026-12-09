@@ -438,7 +438,7 @@ ${sprite}
     <p>2026 · VS Code theme, Node.js, JSON, SVG, Python</p>
     <p>A unicorn moved into the editor. The bugs are still there, but now they wear flowers.</p>
     <!-- A div, not a p, like on my other pages -->
-    <div>${author.url ? `<a href="${author.url}">Portfolio</a> · ` : ''}${repoUrl ? `<a href="${repoUrl}">GitHub</a> · ` : ''}<button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></div>
+    <div>${author.url ? `<a href="${author.url}">Portfolio</a> · ` : ''}${repoUrl ? `<a href="${repoUrl}">GitHub</a> · ` : ''}<a href="https://mazsola739.github.io/mazsola739/support/">Sponsor me</a> · <button type="button" class="linkbtn" id="contactOpenFoot">Contact me</button></div>
   </footer>
 </div>
 

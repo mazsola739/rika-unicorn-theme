@@ -93,6 +93,10 @@ steps, all generated from the same code as the extension. Every push to `main` t
 | `site/` | Generated `index.html` plus its self-hosted fonts: the showcase page |
 | `images/` | The extension icon, the README screenshots and the showcase page pictures |
 
+## Support
+
+If the unicorn brightens your editor, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+
 ## License
 
 The themes, the icons and the code are under the [MIT License](LICENSE). The unicorn picture
